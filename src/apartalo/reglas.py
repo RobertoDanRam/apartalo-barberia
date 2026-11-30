@@ -1,3 +1,4 @@
+
 def calcular_total(servicio: str, visitas_mes: int = 0) -> int:
     if servicio not in ("corte", "barba", "ambos"):
         raise ValueError("Servicio no válido")
@@ -21,7 +22,10 @@ def calcular_total(servicio: str, visitas_mes: int = 0) -> int:
 
     return precio
 
-# función cargo cancelación
+
+# --------------------------------------------------
+# R2 - Politica de cancelaciones
+# --------------------------------------------------
 
 def cargo_cancelacion(
     total: float,
@@ -53,8 +57,12 @@ def cargo_cancelacion(
 
     return total
 
-# ---------------------------Segunda parte---------------------------
-# función reserva permitida
+
+# --------------------------------------------------
+# R3 - Restricciones de reservaciones
+# H09: Una cita por cliente al dia
+# H10: Maximo tres reservaciones por horario
+# --------------------------------------------------
 
 def reserva_permitida(cliente, fecha, hora, reservas_existentes):
     """
@@ -148,56 +156,5 @@ def reserva_permitida(cliente, fecha, hora, reservas_existentes):
     if reservas_mismo_horario >= 3:
         return False
 
-    return True
-
-
-    def validar_datos(cliente_id, fecha_cita, hora_cita):
-        if not isinstance(cliente_id, str) or not cliente_id.strip():
-            raise ValueError("El cliente debe tener un identificador valido")
-
-        if (
-            not isinstance(fecha_cita, str)
-            or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fecha_cita)
-        ):
-            raise ValueError("La fecha debe tener formato AAAA-MM-DD")
-
-        try:
-            date.fromisoformat(fecha_cita)
-        except ValueError as error:
-            raise ValueError("La fecha no existe") from error
-
-        if (
-            not isinstance(hora_cita, str)
-            or not re.fullmatch(
-                r"(?:[01]\d|2[0-3]):[0-5]\d",
-                hora_cita,
-            )
-        ):
-            raise ValueError("La hora debe tener formato HH:MM")
-
-    # Validar la solicitud nueva.
-    validar_datos(cliente, fecha, hora)
-
-    # Validar la lista de reservaciones.
-    if not isinstance(reservas_existentes, (list, tuple)):
-        raise ValueError("Las reservas existentes deben ser una lista")
-
-    for reserva in reservas_existentes:
-        if not isinstance(reserva, dict):
-            raise ValueError("Cada reserva debe ser un diccionario")
-
-        validar_datos(
-            reserva.get("cliente"),
-            reserva.get("fecha"),
-            reserva.get("hora"),
-        )
-
-        # H09: un mismo cliente no puede reservar
-        # dos veces en la misma fecha.
-        if (
-            reserva["cliente"] == cliente
-            and reserva["fecha"] == fecha
-        ):
-            return False
-
+    # Si cumple ambas restricciones, se permite.
     return True
