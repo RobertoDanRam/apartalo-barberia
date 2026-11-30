@@ -1,0 +1,21 @@
+Title	URL	Assignees	Status	Linked pull requests	Sub-issues progress	Prioridad	Puntos	Sprint	Inicio	Terminado
+H06 — Registrar inasistencias (R2)	https://github.com/RobertoDanRam/apartalo-barberia/issues/6		Desarrollo			Must	3	Sprint 2	Nov 11, 2026	
+H01 - Consultar servicios y precios	https://github.com/RobertoDanRam/apartalo-barberia/issues/1		Historias			Should	2			
+H12 — Consultar política de cancelaciones	https://github.com/RobertoDanRam/apartalo-barberia/issues/12		Historias			Should	2			
+H02 — Calcular precio combinado (R1)	https://github.com/RobertoDanRam/apartalo-barberia/issues/2		Liberación			Must	3	Sprint 1	Nov 11, 2026	Nov 11, 2026
+H03 — Aplicar descuento frecuente (R1)	https://github.com/RobertoDanRam/apartalo-barberia/issues/3		Liberación			Must	3	Sprint 1	Nov 11, 2026	Nov 11, 2026
+H05 — Calcular cargo de cancelación (R2)	https://github.com/RobertoDanRam/apartalo-barberia/issues/5		Liberación			Must	5	Sprint 1	Nov 11, 2026	Nov 11, 2026
+RNF02 — Robustez ante entradas inválidas	https://github.com/RobertoDanRam/apartalo-barberia/issues/21		Liberación			Must		Sprint 1	Nov 11, 2026	Nov 11, 2026
+H09 — Limitar citas por cliente (R3)	https://github.com/RobertoDanRam/apartalo-barberia/issues/9		Liberación			Must	5	Sprint 2		
+H10 — Limitar citas por horario (R3)	https://github.com/RobertoDanRam/apartalo-barberia/issues/10		Liberación			Must	5	Sprint 2		
+H08 — Consultar agenda diaria	https://github.com/RobertoDanRam/apartalo-barberia/issues/8		Historias			Should	5			
+H13 — Recibir confirmación de reservación	https://github.com/RobertoDanRam/apartalo-barberia/issues/13		Historias			Should	3			
+H04 — Consultar desglose del total	https://github.com/RobertoDanRam/apartalo-barberia/issues/4		Historias			Should	3			
+H14 — Consultar citas asignadas	https://github.com/RobertoDanRam/apartalo-barberia/issues/14		Historias			Could	5			
+H11 — Exportar agenda diaria	https://github.com/RobertoDanRam/apartalo-barberia/issues/11		Historias			Could	8			
+E01 — Gestión integral de reservaciones y agenda	https://github.com/RobertoDanRam/apartalo-barberia/issues/15		Historias			Won't				
+E02 — Evolución del programa de fidelidad y anticipos	https://github.com/RobertoDanRam/apartalo-barberia/issues/16		Historias			Won't				
+H15 — Generar comprobante de cancelación (R2)	https://github.com/RobertoDanRam/apartalo-barberia/issues/19		Historias			Could				
+RNF01 — Desempeño de consultas durante hora pico	https://github.com/RobertoDanRam/apartalo-barberia/issues/20		Historias			Should		Sprint 2		
+RNF03 — Cobertura de salidas de la regla R2	https://github.com/RobertoDanRam/apartalo-barberia/issues/22		Liberación			Should		Sprint 2		
+H16 — Reducir al 30 % el cargo por cancelación anticipada (R2)	https://github.com/RobertoDanRam/apartalo-barberia/issues/23		Liberación			Must	3	Sprint 2		
