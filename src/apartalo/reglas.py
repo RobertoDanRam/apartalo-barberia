@@ -49,6 +49,6 @@ def cargo_cancelacion(
         return 0
 
     if horas_anticipacion >= 2:
-        return total * 0.50
+        return total * 0.30
 
     return total
