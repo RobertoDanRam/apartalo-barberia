@@ -55,29 +55,101 @@ def cargo_cancelacion(
 
 # ---------------------------Segunda parte---------------------------
 # función reserva permitida
+
 def reserva_permitida(cliente, fecha, hora, reservas_existentes):
     """
-    R3 - Validar si se permite una nueva reservacion.
+    R3 - Validar si una nueva reservacion se permite.
 
-    Ciclo 1 (H09):
-    Un cliente puede tener como maximo una cita por dia.
+    H09: maximo una cita por cliente en la misma fecha.
+    H10: maximo tres citas en la misma fecha y hora.
 
-    Entradas:
-        cliente: identificador unico del cliente.
-        fecha: fecha en formato AAAA-MM-DD.
-        hora: horario en formato HH:MM.
-        reservas_existentes: lista de diccionarios con
-            cliente, fecha y hora.
-
-    Devuelve:
-        True si se permite la reserva.
-        False si el cliente ya tiene una cita ese dia.
-
-    Lanza:
-        ValueError si recibe datos invalidos.
+    Devuelve True si cumple ambas restricciones.
+    Devuelve False si incumple alguna.
+    Lanza ValueError si los datos son invalidos.
     """
     import re
     from datetime import date
+
+    def validar_datos(cliente_id, fecha_cita, hora_cita):
+        if not isinstance(cliente_id, str) or not cliente_id.strip():
+            raise ValueError(
+                "El cliente debe tener un identificador valido"
+            )
+
+        if (
+            not isinstance(fecha_cita, str)
+            or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fecha_cita)
+        ):
+            raise ValueError(
+                "La fecha debe tener formato AAAA-MM-DD"
+            )
+
+        try:
+            date.fromisoformat(fecha_cita)
+        except ValueError as error:
+            raise ValueError("La fecha no existe") from error
+
+        if (
+            not isinstance(hora_cita, str)
+            or not re.fullmatch(
+                r"(?:[01]\d|2[0-3]):[0-5]\d",
+                hora_cita,
+            )
+        ):
+            raise ValueError(
+                "La hora debe tener formato HH:MM"
+            )
+
+    # Validar la nueva reservacion.
+    validar_datos(cliente, fecha, hora)
+
+    if not isinstance(reservas_existentes, (list, tuple)):
+        raise ValueError(
+            "Las reservas existentes deben ser una lista"
+        )
+
+    reservas_mismo_horario = 0
+    cliente_ya_reservo = False
+
+    for reserva in reservas_existentes:
+        if not isinstance(reserva, dict):
+            raise ValueError(
+                "Cada reserva debe ser un diccionario"
+            )
+
+        validar_datos(
+            reserva.get("cliente"),
+            reserva.get("fecha"),
+            reserva.get("hora"),
+        )
+
+        # H09: detectar si el cliente ya tiene
+        # una reservacion en esa fecha.
+        if (
+            reserva["cliente"] == cliente
+            and reserva["fecha"] == fecha
+        ):
+            cliente_ya_reservo = True
+
+        # H10: contar citas que ocupan una silla
+        # en la fecha y hora solicitadas.
+        if (
+            reserva["fecha"] == fecha
+            and reserva["hora"] == hora
+        ):
+            reservas_mismo_horario += 1
+
+    # H09: una cita por cliente al dia.
+    if cliente_ya_reservo:
+        return False
+
+    # H10: no permitir una cuarta cita
+    # en el mismo horario.
+    if reservas_mismo_horario >= 3:
+        return False
+
+    return True
+
 
     def validar_datos(cliente_id, fecha_cita, hora_cita):
         if not isinstance(cliente_id, str) or not cliente_id.strip():
