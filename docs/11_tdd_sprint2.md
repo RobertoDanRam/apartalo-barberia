@@ -37,6 +37,8 @@ FAILED tests/aceptacion/test_r2_aceptacion.py::test_cancelacion_r2[2-60] - asser
 
 **Commit ROJO:** [5808785 — pruebas con la regla nueva de cancelación](https://github.com/RobertoDanRam/apartalo-barberia/commit/5808785).
 
+**Commit VERDE:** [b7885b1 — Aplicar nueva política de cancelación del 30 %](https://github.com/RobertoDanRam/apartalo-barberia/commit/b7885b1).
+
 **Archivo de evidencia:** `evidencias/sprint2_cambio_rojo.txt`.
 
 ### Comparación con la predicción FIT
