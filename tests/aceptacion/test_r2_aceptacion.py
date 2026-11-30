@@ -1,3 +1,4 @@
+
 import pytest
 from apartalo import reglas
 
@@ -6,8 +7,11 @@ from apartalo import reglas
 @pytest.mark.parametrize("horas,cargo_esperado", [
     (48, 0),
     (24, 0),
-    (23, 100),
-    (2, 100),
+    (23.99, 60),
+    (23, 60),
+    (2.01, 60),
+    (2, 60),
+    (1.99, 200),
     (1, 200),
     (0, 200),
 ])
@@ -18,7 +22,8 @@ def test_cancelacion_r2(horas, cargo_esperado):
     # Cuando: se calcula el cargo de cancelación
     cargo_real = reglas.cargo_cancelacion(total, horas)
 
-    # Entonces: se aplica la penalización correspondiente
+    # Entonces: se aplica la nueva política de Don Rogelio
+    # De 2 a menos de 24 horas corresponde el 30 %
     assert cargo_real == cargo_esperado
 
 
