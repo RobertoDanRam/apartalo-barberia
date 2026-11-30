@@ -93,17 +93,31 @@ Se estiman inicialmente 3 puntos porque ya existe una implementación de `cargo_
 
 Sin embargo, el trabajo incluye modificar escenarios, actualizar pruebas de aceptación y unitarias, comprobar límites y demostrar que las demás condiciones de R2 no se rompieron.
 
+
 ### ¿Cabe en mi carga máxima actualizada?
 
-**Por confirmar con el cálculo del Ejercicio 2, punto 2.**
+**Sí. H16 cabe dentro de la carga máxima actualizada del Sprint 2.**
 
-La velocidad real del Sprint 1 fue de 11 puntos entregados. En el Ejercicio 2 se combinará con las dos últimas velocidades de referencia de la variante, aplicando la regla del Tema 7:
+Para obtenerla se utilizaron las dos últimas velocidades de referencia de Barbería Filo (18 y 16 SP) y la velocidad real del Sprint 1 (11 SP).
 
-**Carga máxima actualizada = (promedio de las tres velocidades) / 2.**
+**Operación:**
 
-Si la carga máxima es de al menos 3 puntos, H16 puede mantenerse como una sola historia.
+Velocidad promedio = (18 + 16 + 11) / 3 = 15 SP.
 
-Si resulta menor de 3 puntos, será necesario refinar o dividir H16 antes de confirmar el compromiso del Sprint 2.
+Carga máxima por historia = 15 / 2 = **7.5 SP**.
+
+La historia H16 tiene una estimación de **3 story points**, por lo que no supera el límite actualizado de 7.5 SP.
+
+En la Evidencia 1 la carga máxima era de 8 SP. Ahora disminuye a 7.5 SP, debido a la incorporación de la velocidad real obtenida durante el Sprint 1.
+
+**Conclusión:** H16 cumple la restricción de tamaño y puede desarrollarse como una sola historia durante el Sprint 2.
+
+### División de la historia
+
+**No fue necesario dividir H16**, porque sus 3 SP se encuentran por debajo de la carga máxima actualizada de 7.5 SP.
+
+Además, representa un cambio funcional concreto: sustituir el porcentaje intermedio de cancelación del 50 % por el 30 %, conservando los demás límites de R2.
+
 
 ### División de la historia
 
@@ -115,7 +129,7 @@ La historia no se ha dividido inicialmente porque representa un cambio funcional
 - **N — Negociable:** el porcentaje de penalización puede discutirse con Don Rogelio.
 - **V — Valiosa:** incentiva avisos de cancelación con una penalización menor.
 - **E — Estimable:** se identificaron la función, las pruebas y los documentos afectados.
-- **S — Pequeña:** tiene una estimación inicial de 3 puntos, sujeta a la carga máxima actualizada.
+- **S — Pequeña:** la historia tiene 3 story points y cumple la carga máxima actualizada de 7.5 SP, por lo que no requiere división.
 - **T — Con pruebas:** se verifica mediante ejemplos con los límites de 24 y 2 horas.
 
 ## 9.4 Escenarios actualizados
